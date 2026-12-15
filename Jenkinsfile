@@ -69,7 +69,7 @@ pipeline {
                               --config p/owasp-top-ten \
                               --metrics=off \
                               --error \
-                              --exclude node_modules --exclude .next \
+                              --exclude node_modules --exclude .next --exclude wazuh \
                               --json-output=semgrep-report.json \
                               --sarif-output=semgrep.sarif \
                               .

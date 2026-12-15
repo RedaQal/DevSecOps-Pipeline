@@ -75,6 +75,7 @@ COPY sshd_config /etc/ssh/sshd_config
 EXPOSE 22
 CMD ["/bin/sh", "-c", "rsyslogd -n & /usr/sbin/sshd -D"]
 ```
+> `wazuh/target/Dockerfile` n'a pas de directive `USER` non-root, volontairement : `sshd` doit rester root pour accepter les connexions entrantes et basculer vers l'utilisateur qui s'authentifie. C'est pour cette raison que ce dossier est exclu du stage `SAST` du pipeline (voir `Jenkinsfile`), qui ne porte que sur l'application déployée en staging.
 
 `wazuh/target/sshd_config` : partir de la configuration par défaut de Debian, avec au moins :
 
